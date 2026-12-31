@@ -2,7 +2,7 @@
   "description": "PWA gratuita e offline que confere os sinais da mensagem que cobra taxa para liberar encomenda, com caminho oficial de rastreio e roteiro de recuperação. Sem pedir código, CPF ou senha.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.2.0",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
     "jsdom": "^31.3.0",
