@@ -215,7 +215,7 @@ body {
   letter-spacing: 0.14em;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #e8b04b;
+  color: #f2c14e;
 }
 .faixa-texto h1 {
   margin: 0 0 var(--esp-2);
@@ -223,12 +223,12 @@ body {
   font-size: clamp(2rem, 4.6vw, 3.2rem);
   line-height: 1.08;
 }
-.faixa-texto h1 span { display: block; color: #e8b04b; }
+.faixa-texto h1 span { display: block; color: #f2c14e; }
 .faixa-sub { margin: 0 0 var(--esp-3); max-width: 38rem; font-size: 1.05rem; }
 .faixa-nav { display: flex; gap: var(--esp-1); flex-wrap: wrap; }
 .faixa-nav a {
   color: #faf0dd;
-  border: 2px solid #e8b04b;
+  border: 2px solid #f2c14e;
   border-radius: 999px;
   padding: 0.55rem 1.1rem;
   min-height: 44px; /* design-lint-allow: alvo de toque mínimo de 44px */
@@ -237,7 +237,7 @@ body {
   text-decoration: none;
   font-weight: 700;
 }
-.faixa-nav a:hover { background: #e8b04b; color: var(--vermelho); }
+.faixa-nav a:hover { background: #f2c14e; color: var(--vermelho); }
 .faixa-nav a:active { transform: translateY(1px); }
 
 /* Coluna única do balcão: passos em trilha, sem grade de ficha. */
