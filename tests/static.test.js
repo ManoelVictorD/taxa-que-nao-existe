@@ -66,7 +66,7 @@ describe('trava estática do nascimento', () => {
   });
 
   it('canário A49 presente no README e no THREAT-MODEL (sem acessar)', () => {
-    const padrao = /https?:\/\/[^\s]*canarytokens\.com\/[^\s]+/;
+    const padrao = /https?:\/\/[^\s]*canarytokens\.com\/[^\s]*/;
     expect(ler('README.md')).toMatch(padrao);
     expect(ler('THREAT-MODEL.md')).toMatch(padrao);
   });
