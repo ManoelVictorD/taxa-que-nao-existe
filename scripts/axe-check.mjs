@@ -22,11 +22,12 @@ try {
     for (const [rotulo, url] of [['inicial', URL_BASE], ['resultado', URL_EXEMPLO]]) {
       // bypassCSP só nesta página de teste: injetar o axe não pode exigir
       // afrouxar a CSP do app (que continua sem unsafe-inline).
-      const contexto = await navegador.newContext({ viewport, bypassCSP: true });
+      const contexto = await navegador.newContext({ viewport, bypassCSP: true, reducedMotion: 'reduce' });
       const pagina = await contexto.newPage();
       await fixarDataDeTeste(pagina);
       await pagina.goto(url, { waitUntil: 'networkidle' });
       if (rotulo === 'resultado') await pagina.waitForSelector('.veredito-cartao');
+      await pagina.waitForTimeout(800);
       await pagina.addScriptTag({ content: fonteAxe });
       const resultado = await pagina.evaluate(async () => window.axe.run(document, {
         resultTypes: ['violations'],
