@@ -83,7 +83,7 @@
   --tinta-suave: #6b3a3a;
   --vermelho: #7a1f1f;
   --vermelho-clara: #f7e8dd;
-  --coral: #b23a2e;
+  --coral: #9c2f24;
   --coral-fundo: #fbe9e2;
   --menta: #14634a;
   --menta-fundo: #e2f2e9;
@@ -94,7 +94,7 @@
   --vermelho-fundo: #f9e3e3;
   --borda: #e3cdb4;
   --linha-form: #a97a6b;
-  --foco: #b23a2e;
+  --foco: #9c2f24;
   --fonte-titulo: "Liberation Sans", "Reserva", "Reserva Noto", system-ui, sans-serif;
   --fonte-corpo: var(--fonte-titulo);
   --esp-1: 0.5rem;
