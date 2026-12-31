@@ -189,6 +189,7 @@ body {
   flex-wrap: wrap;
 }
 .carimbo {
+  background: var(--etiqueta);
   flex: 1 1 6.5rem;
   border: 3px double currentColor;
   border-radius: 50%;
