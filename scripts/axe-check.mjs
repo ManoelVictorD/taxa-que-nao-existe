@@ -34,7 +34,7 @@ try {
       }));
       for (const v of resultado.violations) {
         if (['critical', 'serious'].includes(v.impact)) {
-          graves.push(`${viewport.nome}/${rotulo}: ${v.id} (${v.impact}) - ${v.help}`);
+          graves.push(`${viewport.nome}/${rotulo}: ${v.id} (${v.impact}) - ${v.help} :: ${v.nodes.map((n) => n.html.slice(0, 160)).join(' | ')}`);
         }
       }
       await contexto.close();
