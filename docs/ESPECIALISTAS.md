@@ -170,3 +170,29 @@ inexistente justificada.
 | ESP-06 Dados/BI | PASSA | Contrato de dados executável por teste de frescor, camada semântica com definição única das métricas locais e modelo lógico dimensional com variação lenta tipo 2 nas regras e fato sem fato na cobertura canal por motivo por tipo, em docs/DICIONARIO-DE-DADOS.md; warehouse físico N/A sem coleta nem BI |
 | ESP-07 Mobile/PWA | PASSA | Selo Badging com contagem real de salvos e detecção, persistência pedida ao salvar com aviso se negada, sincronização periódica com permissão consultada e piso de 24 horas, shortcuts e screenshots ativos; share_target N/A pelo vetor de forja e fila Background Sync N/A sem escrita para servidor, em docs/MOBILE.md e src/lib/pwa.js com teste |
 - Correção da varredura semanal de 28/12/2026 (frente B): captura real da interface embutida no README com texto alternativo descritivo, conferidos os caminhos das imagens; detector de sinais de padrão de IA rerodado onde aplicável, design e conteúdo aprovado preservados.
+
+## Passada ESP-08 a ESP-14 de 2027-01-01 (A204)
+
+HEAD base: 15ed04f4d0886fe7dd7aefc1c79e180337bff2fa. Vereditos a
+partir do codigo e da busca de superficie, nao de presuncao.
+
+- ESP-08 Desktop: N/A. Sem Electron nem janela desktop; PWA
+  offline no navegador de quem recebe a mensagem.
+- ESP-09 IoT/embarcado: N/A. Nenhum firmware ou processo em
+  aparelho; as mencoes a sensor sao so de documento de matriz.
+- ESP-10 Cloud/DevOps/SRE: PASSA. Ensaio DiRT em docs/SLO.md com
+  cenario de pagina indisponivel e regras expiradas em cache.
+- ESP-11 Seguranca ofensiva: N/A. Sem conta nem login no produto,
+  que nao pede codigo de rastreio, CPF ou senha; nao ha mecanismo
+  de bloqueio a exercitar.
+- ESP-12 AppSec: PASSA. Revisao de desenho registrada aqui: a
+  decisao de nao pedir nenhum identificador da encomenda foi
+  conferida contra os requisitos de nao coletar dado que o golpe
+  quer, de funcionar offline sem vazar a conferencia e de apontar
+  so o canal oficial digitado pela pessoa; o desenho atende aos
+  tres, sem achado aberto.
+- ESP-13 Privacidade/LGPD: N/A. Sem controlador nem operador
+  tratando dado pessoal: a conferencia e local e descartavel.
+- ESP-14 QA: PASSA. Ramificacoes de dataValida, diasEntre,
+  somarDias, formatarData e avaliar em
+  tests/a204-ramificacoes.test.js.
