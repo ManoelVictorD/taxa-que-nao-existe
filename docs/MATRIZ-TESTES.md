@@ -1,45 +1,42 @@
-# Matriz de testes por camada (baseline A65 + piso A81-A110)
+# Matriz de testes por camada (baseline A65)
 
-Cada camada com ferramenta real e comando, ou N/A justificado por superfície inexistente (nunca por improbabilidade). Menção não conta: só entra o que roda e reprova. PWA estático 100% local, sem backend, login ou pagamento.
+Cada camada com ferramenta real e comando, ou N/A justificado por
+superfície inexistente, nunca por improbabilidade. O produto confere
+os sinais da mensagem que cobra taxa para liberar encomenda, em seis
+passos, sem pedir código de rastreio, CPF ou senha, 100% no aparelho.
 
-| Camada | Ferramenta real / comando / N/A |
-| --- | --- |
-| Unidade | Vitest, `npm test` (`tests/regras.test.js`, `tests/store-validators.test.js`: canal, motivo, prazos 7/30/90, promessa, acordo, veredito, adversarial). 112 testes no nascimento |
-| Coverage com threshold (A81) | `npm run test:coverage`, Vitest + provider v8; medido no nascimento: linhas 100, branches 100, funções 100, statements 100; thresholds ratchet 99/99/99/99 em `vitest.config.js` (meta: manter o medido ou acima) |
-| Mutação (A83) | StrykerJS, `npm run test:mutation`, `stryker.conf.json` com `break` 92 (medido no nascimento: 95,62%, 851 mortos, 39 sobreviventes, 0 sem cobertura, 890 mutantes; golden completo de saída em `tests/golden-completo.test.js`); workflow agendado semanal + manual (`.github/workflows/mutacao.yml`) |
-| Componente/estados (A95) | `tests/ui-estados.test.js` (jsdom): sucesso dentro/promessa/acordo/confira/vencido/escalada, carregando, vazio, erro, payload XSS como texto |
-| Integração | `avaliar` + relatório + store juntos; export/import JSON round-trip testado |
-| Contrato/API | N/A, não há API; contrato interno é o esquema JSON de exportação, validado em `importarCasos`/`normalizarEntrada` |
-| Sistema | Build Vite + Pages conferido ao vivo (HTTP 200, título, bundle, CSP, security.txt) |
-| E2E/UI | `scripts/console-check.mjs` no Chromium headless: exemplo dentro do prazo até o cartão do veredito do veredito, salvar, abrir salvo |
-| Acessibilidade (A84) | axe-core no Chromium real, `npm run axe-check`, 3 viewports x inicial/resultado, falha em critical/serious, nenhuma regra desligada |
-| Visual/regressão (A85/A94) | `npm run visual-check`, pixelmatch contra baselines versionadas `tests/visual/resultado-{desktop,tablet,mobile}.png` (1440x900, 768x1024, 390x844), tolerância 2% no CI justificada por antialiasing, overflow horizontal reprova |
-| Performance (A86) | `npm run perf-budget`, gzip JS/CSS e HTML, tempo de carregamento e CLS medidos no Chromium; tetos JS+CSS gzip 15 KB, HTML gzip 6 KB, CLS 0,1 e carregamento 3000 ms, medidos no gate a cada push |
-| Gate visual completo (A96) | `npm run gate-visual` = console + axe + visual + performance, juntos e reprovando; job próprio no CI |
-| Frescor de dados (A86) | `tests/frescor.test.js` + `npm run check:frescor` em workflow diário (`frescor-dados.yml`): falha quando a validade das regras (22/03/2027) passa; fonte/data/validade declarados |
-| innerHTML seguro (A87) | `scripts/sem-innerhtml.mjs` + teste estático: zero `innerHTML`/`outerHTML`/`insertAdjacentHTML` |
-| UI sem monolito (A88) | Teste estático: `main.js`/`ui.js`/`styles.css`/`index.html` até 800 linhas (ideal até 500) |
-| Carga/estresse/soak/spike | N/A, site estático no GitHub Pages, sem servidor próprio nem processo longo; entradas absurdas têm teto e viram erro legível (testes) |
-| SAST | Semgrep (ERROR bloqueia) + CodeQL security-extended no CI, SARIF no code scanning |
-| DAST | OWASP ZAP baseline semanal contra o site ao vivo, falha com alerta HIGH (`zap.yml` + `scripts/zap-check.mjs`) |
+| Camada | Ferramenta real, comando ou N/A |
+|---|---|
+| Unidade | Vitest, `npm test`: `tests/regras.test.js` (golpe provável, desconfie, sem sinal, já pagou com MED, passou dado, pede código), `tests/store-validators.test.js` |
+| Coverage com threshold | `npm run test:coverage`, thresholds ratchet em `vitest.config.js`, nunca abaixo do medido |
+| Mutação | StrykerJS, `npm run test:mutation`, `break` em `stryker.conf.json`, workflow agendado |
+| Componente e estados | `tests/ui-estados.test.js` com jsdom: carregando, vazio, erro, veredito e payload como texto |
+| Integração | Regras, relatório e store juntos; exportação e importação JSON com round-trip testado |
+| Contrato e API | N/A, não há API; contrato interno é o esquema JSON de exportação validado na importação |
+| Sistema e E2E | Build Vite e Pages; `scripts/console-check.mjs` no Chromium do primeiro passo ao veredito, salvar e reabrir |
+| Acessibilidade | axe-core no Chromium, `npm run axe-check`, 3 viewports, falha em critical e serious |
+| Visual e regressão | `npm run visual-check`, baselines `tests/visual/resultado-{desktop,tablet,mobile}.png`, overflow reprova |
+| Performance | `npm run perf-budget`, gzip e CLS medidos no Chromium com teto |
+| Frescor | `tests/frescor.test.js` e `npm run check:frescor` em workflow diário; falha ao vencer a validade das fontes |
+| Segurança de DOM | `scripts/sem-innerhtml.mjs` e teste estático: zero innerHTML com dado externo |
+| Carga e estresse | N/A, site estático sem servidor; entrada absurda tem teto e vira erro legível |
+| SAST | Semgrep e CodeQL no CI, SARIF no code scanning |
+| DAST | OWASP ZAP baseline contra o site ao vivo, `zap.yml` com falha em alerta alto |
 | IAST | N/A, sem servidor para instrumentar |
-| SCA | `npm audit`, Trivy, Dependency Review, Socket, SBOM CycloneDX, trava A36 de versões comprometidas |
-| Secret scan | Gitleaks histórico completo com trava A51, TruffleHog verified/unknown, secret scanning + push protection |
-| Fuzz (A46) | `npm run fuzz`, 4000 iterações, seed fixo, invariantes do veredito e dos parsers |
-| Property-based | Invariantes geradas no fuzz (dentro do prazo nunca vencido; acordo e promessa só na loja física sem defeito; recusa sempre com bloco de escalada; contadores somam os sinais) |
-| Snapshot | Baselines visuais versionadas + textos exatos de veredito/relatório nos testes |
-| Compatibilidade | JavaScript puro, APIs web estáveis, Chromium headless no CI |
-| Responsivo/dispositivo | 3 viewports no gate visual + matriz A149 de 8 larguras (320 a 1920px) e 2 paisagens verificada no nascimento com overflow zero e rolagem até o fim, toque de 44px ou mais, safe-area via `viewport-fit=cover`, zoom sem perda (layout fluido) |
-| Offline/PWA | Service worker só com shell público; manifest instalável |
-| Migração/dados | Chave de storage versionada (`taxa-que-nao-existe:casos:v1`); importação valida esquema e descarta campo estranho |
-| Backup/restore | Export/import JSON testado round-trip |
-| Caos/resiliência | Sem rede segue offline; storage indisponível degrada com mensagem, sem crash (testado) |
-| Observabilidade | Uptime horário com issue; canário A49 plantado com trava (THREAT-MODEL 2.11); sem PII em log |
-| Aceitação/UAT | Critérios do MVP: veredito regra por regra, prazos 7/30/90 com data limite, loja física sem obrigação por tamanho ou cor, promessa que obriga, lista de conferência, texto pronto, bloco de escalada, fonte+data por regra, nunca pede senha/CPF/cartão |
-| Regressão | CI completo a cada push/PR; achado corrigido vira teste (A69) |
-| Smoke | Uptime 200 + bundle + CSP; console-check a cada push |
-| i18n | pt-BR completo (datas, linguagem simples); sem outro idioma no escopo |
-| Conformidade LGPD | Minimização: nenhum dado pessoal enviado; salvo só no aparelho, apagável/exportável pela pessoa |
-| Pentest dedicado | Pentest interno dedicado executado em 31/12/2026 contra o site ao vivo e a superfície local, registrado em `docs/TESTE-ADVERSARIO.md` (seção "Pentest interno dedicado"): caminhos sensíveis 404, traversal recusado, métodos de escrita 405, HSTS e CSP conferidos, frame-buster servido, zero sinks de XSS, fuzz verde. Sem pentest externo: superfície é PWA estático sem backend, login ou pagamento; DAST semanal ZAP com `fail_action: true` (`zap.yml`) e teste adversário automatizado cobrem a regressão. Dono Pôti, reexecutar a cada mudança de superfície |
-| Firmware/HIL | N/A, sem firmware nem hardware |
-| Testes antecipatórios (A109) | Metamórfico/diferencial no fuzz (invariantes), golden de relatório/veredito, combinatorial de sinais nos testes de regras; race/DST/proveniência/IA-eval/rollback = N/A por superfície inexistente (sem concorrência, sem datas de negócio, sem IA, sem release) |
+| SCA e segredo | npm audit, Trivy, Dependency Review, Socket, SBOM, Gitleaks e TruffleHog |
+| Fuzz e property-based | `npm run fuzz` com seed fixo: veredito nunca promete rastreio, sinal forte nunca vira sem sinal, contadores somam |
+| Snapshot e golden | Baselines visuais e textos exatos de veredito e relatório |
+| Responsivo | 3 viewports no gate visual, toque de pelo menos 44px, zoom sem perda |
+| Offline e PWA | Service worker só do shell público, manifest instalável, conferência sem rede |
+| Migração e backup | Chave de storage versionada; exportar e importar JSON testados |
+| Caos e resiliência | Storage indisponível degrada com mensagem, sem quebrar a tela |
+| Observabilidade | Uptime com issue, canário A49 com trava, nenhum dado pessoal em log |
+| Aceitação | Seis passos, veredito sinal por sinal com fonte e data, caminho oficial digitado, roteiro Pix com MED, texto para a família, nunca pede código, CPF ou senha |
+| Regressão e smoke | CI a cada push; achado corrigido vira teste, como a âncora total da URL do canário |
+| i18n | pt-BR completo, linguagem simples |
+| LGPD | Minimização: nada sai do aparelho, salvo é apagável e exportável pela pessoa |
+| Pentest | Interno registrado em `docs/TESTE-ADVERSARIO.md`; sem pentest externo, superfície é PWA estático sem backend |
+| Firmware e HIL | N/A, sem firmware nem hardware |
+
+GAP aberto conhecido: nenhum nesta matriz. Camada nova entra com teste
+ou N/A justificado na mesma passada.

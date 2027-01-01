@@ -66,9 +66,16 @@ describe('trava estática do nascimento', () => {
   });
 
   it('canário A49 presente no README e no THREAT-MODEL (sem acessar)', () => {
-    const padrao = /https?:\/\/[^\s]*canarytokens\.com\/[^\s]*/;
-    expect(ler('README.md')).toMatch(padrao);
-    expect(ler('THREAT-MODEL.md')).toMatch(padrao);
+    // Âncora total: a URL inteira precisa ser o subdomínio do canário.
+    // Sem ^ e $, um host estranho com o canário embutido na query
+    // passaria (alerta CodeQL js/regex/missing-regexp-anchor).
+    const padrao = /^https:\/\/[a-z0-9]+\.canarytokens\.com\/$/;
+    const urls = (texto) => texto.split(/\s+/).filter((w) => w.startsWith('https://'));
+    expect(urls(ler('README.md')).some((u) => padrao.test(u))).toBe(true);
+    expect(urls(ler('THREAT-MODEL.md')).some((u) => padrao.test(u))).toBe(true);
+    expect(padrao.test('https://exemplo-invalido.test/?x=https://abc.canarytokens.com/')).toBe(false);
+    expect(padrao.test('https://abc.canarytokens.com.exemplo-invalido.test/')).toBe(false);
+    expect(padrao.test('http://abc.canarytokens.com/')).toBe(false);
   });
 });
 
