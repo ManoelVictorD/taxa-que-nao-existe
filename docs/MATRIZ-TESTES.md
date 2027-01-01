@@ -38,5 +38,5 @@ passos, sem pedir código de rastreio, CPF ou senha, 100% no aparelho.
 | Pentest | Interno registrado em `docs/TESTE-ADVERSARIO.md`; sem pentest externo, superfície é PWA estático sem backend |
 | Firmware e HIL | N/A, sem firmware nem hardware |
 
-GAP aberto conhecido: nenhum nesta matriz. Camada nova entra com teste
+Lacuna aberta conhecida: nenhuma nesta matriz. Camada nova entra com teste
 ou N/A justificado na mesma passada.
